@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimpleNote</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 SimpleNote</h1>
+            <p>Simple and elegant note management</p>
+        </header>
+
+        <main>
+            <!-- User Section -->
+            <section class="user-section">
+                <div class="card">
+                    <h2>👤 User Management</h2>
+                    <div class="user-forms">
+                        <div class="form-group">
+                            <h3>Register User</h3>
+                            <form id="userForm">
+                                <input type="text" id="userName" placeholder="Full Name" required>
+                                <input type="email" id="userEmail" placeholder="Email" required>
+                                <input type="tel" id="userContact" placeholder="Phone (optional)">
+
+                                <button type="submit">Register</button>
+                            </form>
+                        </div>
+                        <div class="form-group">
+                            <h3>Select User</h3>
+                            <select id="userSelect">
+                                <option value="">Choose user...</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Current User -->
+            <section id="currentUserSection" class="current-user" style="display: none;">
+                <div class="card">
+                    <div class="user-info">
+                        <span id="currentUserName"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Note -->
+            <section id="addNoteSection" class="add-note" style="display: none;">
+                <div class="card">
+                    <h2>➕ Create Note</h2>
+                    <form id="noteForm">
+                        <input type="text" id="noteTitle" placeholder="Note Title" required>
+                        <div class="editor-container">
+                            <div class="editor-toolbar">
+                                <button type="button" onclick="formatText('bold')"><b>B</b></button>
+                                <button type="button" onclick="formatText('italic')"><i>I</i></button>
+                                <button type="button" onclick="formatText('underline')"><u>U</u></button>
+                            </div>
+                            <div id="noteContent" contenteditable="true" class="rich-editor" placeholder="Write your note..."></div>
+                        </div>
+                        <input type="text" id="noteCategory" placeholder="Category (optional)">
+                        <div class="note-options">
+                            <label><input type="checkbox" id="notePinned"> 📌 Pin Note</label>
+                            <label><input type="checkbox" id="noteFavorite"> ⭐ Add to Favorites</label>
+                        </div>
+                        <button type="submit">Save Note</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Search & Controls -->
+            <section id="searchSection" class="search-section" style="display: none;">
+                <div class="card">
+                    <h2>🔍 Search & Filter</h2>
+                    <div class="search-controls">
+                        <input type="text" id="searchInput" placeholder="Search notes...">
+                        <button id="searchBtn">Search</button>
+                        <button id="clearBtn">Clear</button>
+                    </div>
+                    <div class="filter-controls">
+                        <select id="sortOrder">
+                            <option value="chronological">📅 Chronological</option>
+                            <option value="category">📂 By Category</option>
+                        </select>
+                        <button id="favoritesBtn">⭐ Favorites Only</button>
+                        <button id="exportBtn">📄 Export PDF</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notes List -->
+            <section id="notesSection" class="notes-section" style="display: none;">
+                <div class="card">
+                    <h2>📋 Your Notes (<span id="notesCount">0</span>)</h2>
+                    <div id="notesList" class="notes-list">
+                        <!-- Notes will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Edit Modal -->
+        <div id="editModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>✏️ Edit Note</h3>
+                    <button class="close-btn" onclick="closeEditModal()">&times;</button>
+                </div>
+                <form id="editForm">
+                    <input type="hidden" id="editNoteId">
+                    <input type="text" id="editTitle" placeholder="Title" required>
+                    <div class="editor-container">
+                        <div class="editor-toolbar">
+                            <button type="button" onclick="formatEditText('bold')"><b>B</b></button>
+                            <button type="button" onclick="formatEditText('italic')"><i>I</i></button>
+                            <button type="button" onclick="formatEditText('underline')"><u>U</u></button>
+                        </div>
+                        <div id="editContent" contenteditable="true" class="rich-editor" placeholder="Content"></div>
+                    </div>
+                    <input type="text" id="editCategory" placeholder="Category">
+                    <div class="note-options">
+                        <label><input type="checkbox" id="editPinned"> 📌 Pin Note</label>
+                        <label><input type="checkbox" id="editFavorite"> ⭐ Add to Favorites</label>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit">Update</button>
+                        <button type="button" onclick="closeEditModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
